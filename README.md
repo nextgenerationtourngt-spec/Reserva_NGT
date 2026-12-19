@@ -1,8 +1,14 @@
-# Reserva Next Generation Tour
+# Reserva Next Generation Tour (captación de interés)
 
-Página rápida de reserva de experiencias de realidad mixta de **Next Generation Tour (NGT)**, pensada para enlazarse desde Instagram y redes sociales. Es un proyecto aparte de la web principal ([nextgenerationtour.es](https://nextgenerationtour.es/)): carga rápido, sin esperas, y se puede cambiar sin tocar el sitio inmersivo.
+Página rápida de captación de interés para las experiencias de realidad mixta de **Next Generation Tour (NGT)**, pensada para enlazarse desde Instagram y redes sociales. Es un proyecto aparte de la web principal ([nextgenerationtour.es](https://nextgenerationtour.es/)): carga rápido, sin esperas, y se puede cambiar sin tocar el sitio inmersivo.
 
 > La realidad es el principio, no el límite. Esto no es realidad virtual: sigues viendo tu espacio real, amplificado.
+
+## Estado temporal (19 dic 2026): «Avísame cuando abra»
+
+La geografía de lanzamiento sigue sin decidir y el punto de encuentro está por anunciar, así que la página **no promete reservas**: el botón principal es «Avísame cuando abra» y abre WhatsApp Business (+34 677 16 46 68) con un mensaje de interés ya escrito (incluye día, hora y personas preferidos, sin compromiso). El panel dice «Abrimos pronto» y matiza horario, precio y pago como «cuando abramos».
+
+**Cómo revertir a reserva** cuando se decida la geografía: restaurar la versión de reserva desde la rama `respaldo-antes-avisar-apertura-19dic` (commit `980811d`), o reaplicar sus textos: botón «Confirma tu reserva», mensaje «Hola, he reservado… ¿Me confirmas la reserva?» y panel «Reserva en menos de un minuto».
 
 ## Especificación aprobada (18 dic 2026)
 
@@ -11,7 +17,7 @@ Página rápida de reserva de experiencias de realidad mixta de **Next Generatio
 - **Precio:** ≈ 15 € por persona.
 - **Pago:** solo en efectivo.
 - **Colores de marca:** azul celeste y morado.
-- **Reserva:** un solo botón, «Confirma tu reserva», que abre WhatsApp Business (+34 677 16 46 68) con el mensaje ya escrito (día, hora, personas y total) para coordinar por ahí.
+- **Reserva (cuando abra):** un solo botón, «Confirma tu reserva», que abre WhatsApp Business (+34 677 16 46 68) con el mensaje ya escrito (día, hora, personas y total) para coordinar por ahí. Hasta entonces rige el estado temporal de arriba.
 - **Punto de encuentro:** por anunciar; habrá varios puntos dentro de la zona que se decida (geografía aún sin decidir).
 
 ## Estructura
@@ -20,7 +26,7 @@ Página rápida de reserva de experiencias de realidad mixta de **Next Generatio
 
 ## Despliegue previsto
 
-Servir `index.html` como sitio estático, por ejemplo en un subdominio `reserva.nextgenerationtour.es` (GitHub Pages u otro hosting estático), y enlazarlo desde Instagram y desde la web principal. Aún sin desplegar: requiere la decisión de Steven sobre dominio y hosting.
+Publicado en GitHub Pages: https://nextgenerationtourngt-spec.github.io/Reserva_NGT/ (rama `main`, raíz). Subdominio `reserva.nextgenerationtour.es` pendiente de DNS cuando Steven quiera.
 
 ## Pendientes
 
