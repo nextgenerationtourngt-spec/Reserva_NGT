@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:," />
+<title>Image authorisation · Next Generation Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#f4f7ff;--muted:#b9c4e4;--cyan:#5ee7f5;--purple:#b79cff;--panel:rgba(11,16,40,.85);--line:rgba(148,197,255,.28);--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-family:"Outfit",system-ui,sans-serif;color:var(--ink);
+background:radial-gradient(900px 600px at 85% -10%,rgba(124,58,237,.45),transparent 60%),
+radial-gradient(800px 550px at -10% 110%,rgba(14,116,144,.5),transparent 60%),#0a0f2b;
+padding:20px 16px 40px}
+.langs{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:10}
+.langs button{background:rgba(11,16,40,.8);color:var(--muted);border:1px solid var(--line);
+border-radius:999px;padding:7px 12px;font:600 13px "Outfit",sans-serif;cursor:pointer}
+.langs button.on{color:#0a0f2b;background:linear-gradient(90deg,var(--cyan),var(--purple));border-color:transparent}
+main{max-width:560px;margin:44px auto 0;background:var(--panel);border:1px solid var(--line);
+border-radius:var(--radius);padding:28px 24px;backdrop-filter:blur(8px)}
+.brand{letter-spacing:.35em;font-size:12px;color:var(--cyan);text-transform:uppercase;text-align:center}
+h1{font-family:"Italiana",serif;font-weight:400;font-size:34px;text-align:center;margin:10px 0 14px;line-height:1.15}
+p{color:var(--muted);line-height:1.55;font-size:15.5px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
+legend{padding:0 8px;font-weight:600;color:var(--ink)}
+label.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;font-size:16px;line-height:1.4}
+label.check input{width:22px;height:22px;flex:0 0 auto;accent-color:#7c3aed;margin-top:1px}
+label.field{display:block;margin:16px 0 6px;font-weight:600;font-size:15px}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:13px 14px;border-radius:12px;
+border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:400 16px "Outfit",sans-serif}
+input:focus{outline:2px solid var(--cyan);border-color:transparent}
+.small{font-size:13.5px}
+a{color:var(--cyan)}
+button.send{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;cursor:pointer;
+background:linear-gradient(90deg,var(--cyan),var(--purple));color:#0a0f2b;font:700 17px "Outfit",sans-serif}
+.err{display:none;color:#ffb4b4;font-size:14.5px;margin-top:12px;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<nav class="langs" aria-label="Language">
+<button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="de">DE</button>
+</nav>
+<main>
+<div class="brand">Next Generation Tour</div>
+<h1 data-i18n="title"></h1>
+<p data-i18n="intro"></p>
+<fieldset>
+<legend data-i18n="usesLegend"></legend>
+<label class="check"><input type="checkbox" id="useSocial"><span data-i18n="useSocial"></span></label>
+<label class="check"><input type="checkbox" id="useWeb"><span data-i18n="useWeb"></span></label>
+<label class="check"><input type="checkbox" id="useAds"><span data-i18n="useAds"></span></label>
+</fieldset>
+<label class="field" for="name" data-i18n="nameLabel"></label>
+<input type="text" id="name" autocomplete="name">
+<label class="check"><input type="checkbox" id="isMinor"><span data-i18n="minorCheck"></span></label>
+<div id="minorBox" class="hidden">
+<label class="field" for="minorName" data-i18n="minorNameLabel"></label>
+<input type="text" id="minorName">
+</div>
+<label class="field" for="contact" data-i18n="contactLabel"></label>
+<input type="text" id="contact" autocomplete="email">
+<p class="small" data-i18n="rights"></p>
+<p class="small" data-i18n="legal"></p>
+<button type="button" class="send" id="send" data-i18n="send"></button>
+<div class="err" id="err"></div>
+</main>
+<script>
+const T={
+en:{title:"Image authorisation",
+intro:"Next Generation Tour (Steven Ramírez) would like to use photos and videos taken of you during your mixed-reality experience in Lanzarote. Authorising is voluntary and free. Tick only the uses you agree to:",
+usesLegend:"I authorise the use of my image and voice for:",
+useSocial:"Next Generation Tour social media (Instagram, Facebook, TikTok and similar)",
+useWeb:"The Next Generation Tour website",
+useAds:"Advertising and promotional campaigns",
+nameLabel:"Your full name",
+minorCheck:"I authorise as parent or legal guardian of a child under 14",
+minorNameLabel:"Child's full name",
+contactLabel:"Email or phone (optional, only to manage a withdrawal)",
+rights:"You can withdraw this authorisation at any time by writing to info@nextgenerationtour.es or WhatsApp +34 677 16 46 68, and the publication will be removed. Withdrawal does not affect publications already made lawfully before it, which will be removed as soon as reasonably possible.",
+legal:"Legal basis: your express consent (Spanish Organic Law 1/1982, art. 2.2; GDPR / LOPDGDD). Your image is personal data and is only used for the purposes you tick. Pressing the button opens WhatsApp with your authorisation written out, so both you and Next Generation Tour keep a written record.",
+send:"I agree and send",
+errName:"Please write your full name.",errUse:"Please tick at least one use.",errMinor:"Please write the child's full name.",
+msg:(d)=>`IMAGE AUTHORISATION — Next Generation Tour\n\nI, ${d.name}, expressly authorise Next Generation Tour (Steven Ramírez) to use photos and videos of ${d.minor?("my child/ward "+d.minor):"me"}, taken during the mixed-reality experience in Lanzarote, for:\n${d.uses.map(u=>"- "+u).join("\n")}\n\nI understand this authorisation is voluntary and that I can withdraw it at any time by writing to info@nextgenerationtour.es or WhatsApp +34 677 16 46 68.${d.contact?("\nContact: "+d.contact):""}\nDate and time: ${d.when}`},
+es:{title:"Autorización de imagen",
+intro:"Next Generation Tour (Steven Ramírez) quiere utilizar las fotos y vídeos tomados durante tu experiencia de realidad mixta en Lanzarote. Autorizar es voluntario y gratuito. Marca solo los usos que aceptes:",
+usesLegend:"Autorizo el uso de mi imagen y voz para:",
+useSocial:"Redes sociales de Next Generation Tour (Instagram, Facebook, TikTok y similares)",
+useWeb:"La página web de Next Generation Tour",
+useAds:"Publicidad y campañas promocionales",
+nameLabel:"Tu nombre y apellidos",
+minorCheck:"Autorizo como padre, madre o tutor/a de un menor de 14 años",
+minorNameLabel:"Nombre y apellidos del menor",
+contactLabel:"Email o teléfono (opcional, solo para gestionar una revocación)",
+rights:"Puedes revocar esta autorización en cualquier momento escribiendo a info@nextgenerationtour.es o por WhatsApp al +34 677 16 46 68, y se retirará la publicación. La revocación no afecta a las publicaciones ya realizadas lícitamente antes, que se retirarán lo antes razonablemente posible.",
+legal:"Base legal: tu consentimiento expreso (Ley Orgánica 1/1982, art. 2.2; RGPD / LOPDGDD). Tu imagen es un dato personal y solo se usa para los fines que marques. Al pulsar el botón se abre WhatsApp con tu autorización escrita, para que tanto tú como Next Generation Tour conservéis prueba escrita.",
+send:"Acepto y envío",
+errName:"Escribe tu nombre y apellidos.",errUse:"Marca al menos un uso.",errMinor:"Escribe el nombre y apellidos del menor.",
+msg:(d)=>`AUTORIZACIÓN DE IMAGEN — Next Generation Tour\n\nYo, ${d.name}, autorizo expresamente a Next Generation Tour (Steven Ramírez) a utilizar fotos y vídeos de ${d.minor?("mi hijo/a o tutelado/a "+d.minor):"mi persona"}, tomados durante la experiencia de realidad mixta en Lanzarote, para:\n${d.uses.map(u=>"- "+u).join("\n")}\n\nEntiendo que esta autorización es voluntaria y que puedo revocarla en cualquier momento escribiendo a info@nextgenerationtour.es o por WhatsApp al +34 677 16 46 68.${d.contact?("\nContacto: "+d.contact):""}\nFecha y hora: ${d.when}`},
+fr:{title:"Autorisation d'image",
+intro:"Next Generation Tour (Steven Ramírez) souhaite utiliser les photos et vidéos prises pendant votre expérience de réalité mixte à Lanzarote. L'autorisation est volontaire et gratuite. Cochez uniquement les usages que vous acceptez :",
+usesLegend:"J'autorise l'utilisation de mon image et de ma voix pour :",
+useSocial:"Les réseaux sociaux de Next Generation Tour (Instagram, Facebook, TikTok et similaires)",
+useWeb:"Le site web de Next Generation Tour",
+useAds:"La publicité et les campagnes promotionnelles",
+nameLabel:"Votre nom complet",
+minorCheck:"J'autorise en tant que parent ou tuteur légal d'un enfant de moins de 14 ans",
+minorNameLabel:"Nom complet de l'enfant",
+contactLabel:"Email ou téléphone (optionnel, uniquement pour gérer un retrait)",
+rights:"Vous pouvez retirer cette autorisation à tout moment en écrivant à info@nextgenerationtour.es ou par WhatsApp au +34 677 16 46 68, et la publication sera retirée. Le retrait n'affecte pas les publications déjà réalisées licitement, qui seront retirées dès que raisonnablement possible.",
+legal:"Base légale : votre consentement exprès (loi organique espagnole 1/1982, art. 2.2 ; RGPD / LOPDGDD). Votre image est une donnée personnelle et n'est utilisée que pour les finalités cochées. Le bouton ouvre WhatsApp avec votre autorisation rédigée, afin que vous et Next Generation Tour en conserviez une preuve écrite.",
+send:"J'accepte et j'envoie",
+errName:"Veuillez écrire votre nom complet.",errUse:"Veuillez cocher au moins un usage.",errMinor:"Veuillez écrire le nom complet de l'enfant.",
+msg:(d)=>`AUTORISATION D'IMAGE — Next Generation Tour\n\nJe soussigné(e) ${d.name} autorise expressément Next Generation Tour (Steven Ramírez) à utiliser les photos et vidéos de ${d.minor?("mon enfant / pupille "+d.minor):"moi-même"}, prises pendant l'expérience de réalité mixte à Lanzarote, pour :\n${d.uses.map(u=>"- "+u).join("\n")}\n\nJe comprends que cette autorisation est volontaire et que je peux la retirer à tout moment en écrivant à info@nextgenerationtour.es ou par WhatsApp au +34 677 16 46 68.${d.contact?("\nContact : "+d.contact):""}\nDate et heure : ${d.when}`},
+de:{title:"Bildeinwilligung",
+intro:"Next Generation Tour (Steven Ramírez) möchte Fotos und Videos verwenden, die während Ihres Mixed-Reality-Erlebnisses auf Lanzarote aufgenommen wurden. Die Einwilligung ist freiwillig und kostenlos. Kreuzen Sie nur die Nutzungen an, denen Sie zustimmen:",
+usesLegend:"Ich erlaube die Verwendung meines Bildes und meiner Stimme für:",
+useSocial:"Social-Media-Kanäle von Next Generation Tour (Instagram, Facebook, TikTok und ähnliche)",
+useWeb:"Die Website von Next Generation Tour",
+useAds:"Werbung und Werbekampagnen",
+nameLabel:"Ihr vollständiger Name",
+minorCheck:"Ich willige als Elternteil oder gesetzlicher Vormund eines Kindes unter 14 Jahren ein",
+minorNameLabel:"Vollständiger Name des Kindes",
+contactLabel:"E-Mail oder Telefon (optional, nur für einen Widerruf)",
+rights:"Sie können diese Einwilligung jederzeit widerrufen, indem Sie an info@nextgenerationtour.es schreiben oder per WhatsApp an +34 677 16 46 68; die Veröffentlichung wird dann entfernt. Der Widerruf berührt keine zuvor rechtmäßig erfolgten Veröffentlichungen, die so bald wie vernünftigerweise möglich entfernt werden.",
+legal:"Rechtsgrundlage: Ihre ausdrückliche Einwilligung (spanisches Organgesetz 1/1982, Art. 2.2; DSGVO / LOPDGDD). Ihr Bild ist ein personenbezogenes Datum und wird nur für die angekreuzten Zwecke verwendet. Der Button öffnet WhatsApp mit Ihrer ausformulierten Einwilligung, damit Sie und Next Generation Tour einen schriftlichen Nachweis behalten.",
+send:"Ich stimme zu und sende",
+errName:"Bitte schreiben Sie Ihren vollständigen Namen.",errUse:"Bitte kreuzen Sie mindestens eine Nutzung an.",errMinor:"Bitte schreiben Sie den vollständigen Namen des Kindes.",
+msg:(d)=>`BILDEINWILLIGUNG — Next Generation Tour\n\nIch, ${d.name}, erlaube Next Generation Tour (Steven Ramírez) ausdrücklich, Fotos und Videos von ${d.minor?("meinem Kind / Mündel "+d.minor):"mir"}, aufgenommen während des Mixed-Reality-Erlebnisses auf Lanzarote, zu verwenden für:\n${d.uses.map(u=>"- "+u).join("\n")}\n\nMir ist bekannt, dass diese Einwilligung freiwillig ist und ich sie jederzeit widerrufen kann, indem ich an info@nextgenerationtour.es schreibe oder per WhatsApp an +34 677 16 46 68.${d.contact?("\nKontakt: "+d.contact):""}\nDatum und Uhrzeit: ${d.when}`}
+};
+let lang=localStorage.getItem("ngt-lang")||"en"; if(!T[lang])lang="en";
+function apply(l){lang=l;localStorage.setItem("ngt-lang",l);document.documentElement.lang=l;
+document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T[l][e.dataset.i18n]);
+document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+document.title=T[l].title+" · Next Generation Tour";}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>apply(b.dataset.lang));
+const minor=document.getElementById("isMinor");
+minor.onchange=()=>document.getElementById("minorBox").classList.toggle("hidden",!minor.checked);
+document.getElementById("send").onclick=()=>{
+const t=T[lang],err=document.getElementById("err");
+const name=document.getElementById("name").value.trim();
+const uses=[["useSocial",t.useSocial],["useWeb",t.useWeb],["useAds",t.useAds]]
+.filter(([id])=>document.getElementById(id).checked).map(([,label])=>label);
+const minorName=minor.checked?document.getElementById("minorName").value.trim():"";
+const fail=m=>{err.textContent=m;err.style.display="block";};
+if(!name)return fail(t.errName);
+if(!uses.length)return fail(t.errUse);
+if(minor.checked&&!minorName)return fail(t.errMinor);
+err.style.display="none";
+const when=new Date().toLocaleString(lang,{dateStyle:"full",timeStyle:"medium"});
+const text=t.msg({name,uses,minor:minorName,contact:document.getElementById("contact").value.trim(),when});
+location.href="https://wa.me/34677164668?text="+encodeURIComponent(text);};
+apply(lang);
+</script>
+</body>
+</html>
