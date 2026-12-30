@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="data:," />
-<title>Image authorisation · Next Generation Tour</title>
+<title>Consentimiento / Consent · Next Generation Tour</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet" />
@@ -48,7 +48,7 @@ background:linear-gradient(90deg,var(--cyan),var(--purple));color:#0a0f2b;font:7
 </nav>
 <main>
 <div class="brand">Next Generation Tour</div>
-<h1 data-i18n="title"></h1>
+<h1>Consentimiento / Consent</h1>
 <p data-i18n="intro"></p>
 <fieldset>
 <legend data-i18n="usesLegend"></legend>
@@ -137,7 +137,7 @@ let lang=localStorage.getItem("ngt-lang")||"en"; if(!T[lang])lang="en";
 function apply(l){lang=l;localStorage.setItem("ngt-lang",l);document.documentElement.lang=l;
 document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T[l][e.dataset.i18n]);
 document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
-document.title=T[l].title+" · Next Generation Tour";}
+document.title="Consentimiento / Consent · Next Generation Tour";}
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>apply(b.dataset.lang));
 const minor=document.getElementById("isMinor");
 minor.onchange=()=>document.getElementById("minorBox").classList.toggle("hidden",!minor.checked);
